@@ -8,7 +8,7 @@ export default function Header() {
   const booking = path !== "/" && path !== "/book";
   return (
     <header className="top">
-      <Link href="/" className="brand" aria-label="Dalia Renwick, home"><Logo /><span>Dalia Renwick</span></Link>
+      <Link href="/" className="brand" aria-label="Dalia Renwick, home"><Logo /></Link>
       <nav aria-label="Main">
         <Link href="/#talks">Talks</Link>
         <Link href="/#dates">Open dates</Link>

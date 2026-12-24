@@ -24,7 +24,7 @@ main{position:relative;z-index:2;overflow-x:clip}
 /* header */
 .top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:16px var(--pad)}
 .top::before{content:"";position:absolute;inset:0 0 -28px;background:linear-gradient(var(--chart) 45%,rgba(244,246,241,0));z-index:-1;pointer-events:none}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:680;font-stretch:88%;font-size:1.22rem;letter-spacing:-.015em;color:var(--ink);text-decoration:none;margin-right:auto;min-height:44px}
+.brand{display:flex;align-items:center;margin-right:auto;min-height:44px}.brand img{display:block}
 .top nav{display:flex;gap:clamp(14px,2.2vw,30px)}
 .top nav a{color:var(--ink);text-decoration:none;font-weight:520;font-size:1rem;padding:10px 0}
 .top nav a:hover{text-decoration:underline;text-decoration-color:var(--route);text-decoration-thickness:2px;text-underline-offset:6px}
