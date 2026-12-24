@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import CopyLink from "@/components/CopyLink";
 import Guard from "@/components/Guard";
 import { balanceDue, Lines } from "@/components/TripCard";
+import { PrintLogo } from "@/components/Logo";
 import Why from "@/components/Why";
 import { TALKS } from "@/lib/content";
 import { addDays, long, medium, parse } from "@/lib/dates";
@@ -18,6 +19,7 @@ function Doc({ t, guest }: { t: Trip; guest?: boolean }) {
   const talk = TALKS.find((x) => x.id === t.talk)!, p = price(t), d = parse(t.date!);
   return (
     <article className="sheet doc">
+      <PrintLogo />
       <h1>{talk.title}</h1>
       <p className="lead">A proposal for {t.event?.trim() || "your event"}{t.org?.trim() ? ` at ${t.org.trim()}` : ""}, {long(d)}{t.venue?.trim() ? `, ${t.venue.trim()}` : ""}.</p>
       <div className="doc-cols">

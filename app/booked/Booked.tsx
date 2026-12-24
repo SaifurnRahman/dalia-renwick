@@ -1,6 +1,7 @@
 "use client";
 import Guard from "@/components/Guard";
 import { balanceDue } from "@/components/TripCard";
+import { PrintLogo } from "@/components/Logo";
 import Why from "@/components/Why";
 import { TALKS } from "@/lib/content";
 import { addDays, ics, long, medium, parse, short, today } from "@/lib/dates";
@@ -12,6 +13,7 @@ export default function Booked() {
     return (
       <div className="thanks">
         <div className="sheet clear">
+          <PrintLogo />
           <h1>{inv ? `${short(d)} is confirmed.` : `See you on ${short(d)}.`}</h1>
           <p className="lead">{inv ? `The invoice for ${usd(p.deposit)} is on its way to ${t.email}.` : `Your ${usd(p.deposit)} deposit is in and ${long(d)} is booked.`} Reference {t.ref}.</p>
           <section className="call"><h2>Choose a time for the prep call</h2><p>Thirty minutes with Dalia, in your time zone.</p>

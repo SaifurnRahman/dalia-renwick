@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Guard from "@/components/Guard";
+import { PrintLogo } from "@/components/Logo";
 import { balanceDue } from "@/components/TripCard";
 import { TALKS } from "@/lib/content";
 import { addDays, iso, long, medium, parse, today } from "@/lib/dates";
@@ -21,6 +22,7 @@ export default function Agreement() {
     ];
     return (
       <article className="sheet doc">
+        <PrintLogo />
         <h1>The agreement</h1>
         <p className="lead">Seven short clauses in plain English.</p>
         <ol className="terms">{terms.map(([h, b]) => <li key={h}><h2>{h}</h2><p>{b}</p></li>)}</ol>
