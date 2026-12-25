@@ -19,7 +19,11 @@ main{position:relative;z-index:2;overflow-x:clip}
 .world[data-state=on] canvas{opacity:1}
 .world[data-state=on]{background-image:none}
 .world[data-page=inner]{background-image:none}
-@media (max-aspect-ratio:9/10){.world{background-image:url(/world/poster-m.webp)}}
+/* one still per screen shape, so her head is never cut off without 3D */
+@media (max-aspect-ratio:150/100){.world{background-image:url(/world/poster-l.webp);background-position:70% 0}}
+@media (max-aspect-ratio:116/100){.world{background-image:url(/world/poster-s.webp)}}
+@media (max-aspect-ratio:9/10){.world{background-image:url(/world/poster-t.webp);background-position:50% 0}}
+@media (max-aspect-ratio:56/100){.world{background-image:url(/world/poster-m.webp);background-position:center}}
 
 /* header */
 .top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:16px var(--pad)}
@@ -50,6 +54,11 @@ main{position:relative;z-index:2;overflow-x:clip}
 .hero .words{width:min(100%,41rem);padding-top:clamp(120px,19vh,210px)}
 .hero h1{font-size:clamp(3.5rem,1.6rem + 7.7vw,8.3rem);line-height:.86;letter-spacing:-.04em;font-stretch:80%;font-weight:720;margin-bottom:.28em;max-width:6.3em}
 .hero .lead{max-width:29rem}
+/* beside her, the pale wash stops before it reaches her face */
+@media (min-aspect-ratio:901/1000){
+  .hero .words::before{inset:-14% auto -14% calc(-1*var(--pad));width:58vw;background:linear-gradient(90deg,rgba(244,246,241,.96) 56%,rgba(244,246,241,.74) 76%,rgba(244,246,241,0));-webkit-mask:linear-gradient(transparent,#000 16% 82%,transparent);mask:linear-gradient(transparent,#000 16% 82%,transparent)}
+  .hero .lead{max-width:min(29rem,48vw)}.hero .check{max-width:min(31rem,54vw)}
+}
 
 /* date check */
 .check{margin-top:30px;max-width:31rem}
